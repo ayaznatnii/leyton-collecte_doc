@@ -1,0 +1,23 @@
+Accuracy sur le test : 1.000
+
+                 precision    recall  f1-score   support
+
+        facture      1.000     1.000     1.000        30
+  fiche_de_paie      1.000     1.000     1.000        30
+        contrat      1.000     1.000     1.000        30
+compte_rendu_rd      1.000     1.000     1.000        30
+
+       accuracy                          1.000       120
+      macro avg      1.000     1.000     1.000       120
+   weighted avg      1.000     1.000     1.000       120
+
+Confiance moyenne : 0.899
+Documents sous le seuil de 70% (revue humaine) : 1 sur 120
+
+Erreurs : 0
+
+Mots les plus déterminants par classe :
+  compte_rendu_rd : configuration, de, la, une, les, atteint, été, un
+  contrat : the, and, of, to, agreement, by, in, as
+  facture : mad, eur, ht, total, invoice, facture, unit, vos
+  fiche_de_paie : salaire, mad, eur, pay, employee, net, base, de base
