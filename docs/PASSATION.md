@@ -83,18 +83,26 @@ Mesuré avec `src/evaluer_externes.py`, 200 images RVL-CDIP, seuil 0,70 :
 
 ## 7. Résultat du réentraînement (session cloud, 25/12/2026)
 
-Mesuré hors de la machine d'Aya (Tesseract 5.3.4 sous Linux), sur le corpus réel. L'OCR varie selon la version : l'ancien modèle y obtient 2/200 au lieu de 3/200. À reproduire sur la machine d'Aya avant de citer ces chiffres.
+Mesuré hors de la machine d'Aya (Tesseract 5.3.4 sous Linux), sur le corpus réel. L'OCR varie selon la version : à reproduire sur la machine d'Aya avant de citer ces chiffres.
 
-| Jeu de test (jamais vu) | Mesure | Ancien | Nouveau |
+Réglages choisis par validation croisée sur la partie apprentissage : petites images agrandies ×2 avant l'OCR, 70 faux scans par type.
+
+| Jeu de test | Mesure | Ancien | Nouveau |
 |---|---|---|---|
-| 95 factures externes lisibles (5 illisibles exclues) | Bien classées | 1 % | 93 % |
-| | Confiance sous 70 % (vers un humain) | 96 % | 79 % |
-| | Sûres mais fausses | 4 | 0 |
+| 98 factures externes lisibles (2 illisibles exclues) | Bien classées | 0 % | 94 % |
+| | Confiance sous 70 % (vers un humain) | 96 % | 70 % |
+| | Sûres mais fausses | 4 | 1 |
 | 135 documents propres | Bien classés | 100 % | 100 % |
-| 54 faux scans des 4 classes | Bien classés | 91 % | 85 % |
-| | dont contrats | 14/14 | 10/14 |
+| 133 faux scans lisibles (2 illisibles exclus) | Bien classés | 86 % | 90 % |
+| | dont factures | 27/30 | 30/30 |
+| | dont fiches de paie | 22/30 | 23/30 |
+| | dont contrats | 43/43 | 40/43 |
+| | dont comptes rendus | 23/30 | 27/30 |
+| | Sûrs mais faux | 0 | 0 |
 
-- Au seuil 0,70, aucune erreur silencieuse sur ces trois jeux. À 0,60, il y en a 2 sur les factures externes : ne pas baisser le seuil.
-- **Point faible** : les 4 contrats perdus sont pris pour des factures (confiance 0,40 à 0,50), signe d'un reste de raccourci « texte abîmé = facture ». Piste : ajouter des faux scans de contrats à l'apprentissage.
-- `invoice_ext_0004.png` est tournée à 90° (piste : détecter l'orientation) ; `invoice_ext_0045.png` est un ticket de calculatrice manuscrit.
+- Effet propre des 70 faux scans, à OCR et test identiques : faux scans 86 % -> 90 %, contrats 39/43 -> 40/43. Le premier essai (10/14 contrats) portait sur trop peu de documents pour être comparé directement.
+- **Une erreur silencieuse** : `invoice_ext_0161.png`, classée « contrat » à 0,707. Examiner l'image : le texte parle d'un accord de programme commercial, l'étiquette « facture » de RVL-CDIP est discutable. Donner des champs obligatoires aux contrats bloquerait ce cas.
+- **Point faible** : fiches de paie scannées, 23/30.
+- `invoice_ext_0004.png` est tournée à 90° ; `invoice_ext_0045.png` est un ticket de calculatrice manuscrit.
+- `reports/evaluation_externe.csv` date d'avant l'agrandissement ×2 : à régénérer avec `--test-seulement` après adoption.
 - Détail : `reports/reentrainement_ocr.txt`. Modèle : `models/modele_v2_ocr.joblib`, **pas encore adopté** par le pipeline.
