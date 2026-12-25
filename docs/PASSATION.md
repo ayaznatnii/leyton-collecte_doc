@@ -80,3 +80,21 @@ Mesuré avec `src/evaluer_externes.py`, 200 images RVL-CDIP, seuil 0,70 :
 6. API (FastAPI), SQLite, interface (Streamlit : dépôt et tableau de statut).
 7. README : résultats, sources et licences, déclaration d'IA générative. Rapport, démo, soutenance.
 8. Ajouter `docs/BACKLOG.md` au dépôt (il n'existe pour l'instant que sur la machine d'Aya).
+
+## 7. Résultat du réentraînement (session cloud, 25/12/2026)
+
+Mesuré hors de la machine d'Aya (Tesseract 5.3.4 sous Linux), sur le corpus réel. L'OCR varie selon la version : l'ancien modèle y obtient 2/200 au lieu de 3/200. À reproduire sur la machine d'Aya avant de citer ces chiffres.
+
+| Jeu de test (jamais vu) | Mesure | Ancien | Nouveau |
+|---|---|---|---|
+| 95 factures externes lisibles (5 illisibles exclues) | Bien classées | 1 % | 93 % |
+| | Confiance sous 70 % (vers un humain) | 96 % | 79 % |
+| | Sûres mais fausses | 4 | 0 |
+| 135 documents propres | Bien classés | 100 % | 100 % |
+| 54 faux scans des 4 classes | Bien classés | 91 % | 85 % |
+| | dont contrats | 14/14 | 10/14 |
+
+- Au seuil 0,70, aucune erreur silencieuse sur ces trois jeux. À 0,60, il y en a 2 sur les factures externes : ne pas baisser le seuil.
+- **Point faible** : les 4 contrats perdus sont pris pour des factures (confiance 0,40 à 0,50), signe d'un reste de raccourci « texte abîmé = facture ». Piste : ajouter des faux scans de contrats à l'apprentissage.
+- `invoice_ext_0004.png` est tournée à 90° (piste : détecter l'orientation) ; `invoice_ext_0045.png` est un ticket de calculatrice manuscrit.
+- Détail : `reports/reentrainement_ocr.txt`. Modèle : `models/modele_v2_ocr.joblib`, **pas encore adopté** par le pipeline.

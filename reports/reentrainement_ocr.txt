@@ -1,0 +1,44 @@
+Mesuré le 25/12/2026 dans une session cloud Claude Code (Tesseract 5.3.4, Linux),
+sur le corpus réel (675 documents + 200 images RVL-CDIP). À reproduire sur la machine d'Aya.
+
+Factures externes : 100 pour apprendre, 100 pour tester.
+Lecture OCR des factures externes (première fois : quelques minutes)...
+Factures de test illisibles, exclues du tableau 1 : 5
+Fabrication et lecture OCR des faux scans d'entraînement...
+Fabrication et lecture OCR des faux scans de test...
+
+Nouveau modèle entraîné sur 787 textes (540 PDF propres + 148 faux scans + 99 vraies factures externes).
+
+--- 1) FACTURES EXTERNES de test (le vrai examen) (95 documents) ---
+                                      ANCIEN   NOUVEAU
+Bien classés                              1%       93%
+Confiance moyenne                       0.42      0.62
+Confiance sous 70% (-> humain)           96%       79%
+Sûrs mais FAUX (nombre)                    4         0
+
+--- 2) Documents générés PROPRES (test d'origine) (135 documents) ---
+                                      ANCIEN   NOUVEAU
+Bien classés                            100%      100%
+Confiance moyenne                       0.88      0.89
+Confiance sous 70% (-> humain)            1%        3%
+Sûrs mais FAUX (nombre)                    0         0
+  dont facture                         30/30     30/30
+  dont fiche_de_paie                   30/30     30/30
+  dont contrat                         45/45     45/45
+  dont compte_rendu_rd                 30/30     30/30
+
+--- 3) Faux scans des 4 classes (vérifie qu'on n'a pas créé un nouveau raccourci) (54 documents) ---
+                                      ANCIEN   NOUVEAU
+Bien classés                             91%       85%
+Confiance moyenne                       0.62      0.64
+Confiance sous 70% (-> humain)           56%       52%
+Sûrs mais FAUX (nombre)                    0         0
+  dont facture                         13/13     13/13
+  dont fiche_de_paie                    9/12      9/12
+  dont contrat                         14/14     10/14
+  dont compte_rendu_rd                 13/15     14/15
+
+Lecture : (1) doit monter fortement ; (2) et (3) doivent rester élevés.
+Si (3) s'effondre pour les contrats/fiches de paie, le modèle a appris « texte abîmé = facture ».
+
+Le pipeline utilise toujours l'ancien modèle. Pour adopter le nouveau : --adopter
