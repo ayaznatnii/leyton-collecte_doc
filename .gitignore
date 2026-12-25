@@ -3,3 +3,11 @@ __pycache__/
 *.pyc
 .env
 data/external/
+.pytest_cache/
+.github/modernize/
+kaggle.json
+
+# Données lourdes ou régénérables
+data/raw/contrat/
+data/ocr_cache.json
+data/_tmp_ocr.png
