@@ -48,7 +48,7 @@ def main():
     modele = Pipeline([
         ("tfidf", TfidfVectorizer(lowercase=True, ngram_range=(1, 2),
                                   min_df=2, max_features=20000)),
-        ("clf", LogisticRegression(max_iter=1000)),
+        ("clf", LogisticRegression(max_iter=1000, class_weight="balanced")),
     ])
     modele.fit(tr_textes, tr_etiq)
 

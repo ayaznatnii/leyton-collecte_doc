@@ -6,9 +6,12 @@ La classe d'un document = le nom du dossier où il se trouve
 Pour vérifier la lecture :
     python src/read_documents.py
 """
+import logging
 from pathlib import Path
 
 from pypdf import PdfReader
+
+logging.getLogger("pypdf").setLevel(logging.ERROR)  # coupe les avertissements sur les vieux PDF
 
 RACINE = Path(__file__).resolve().parent.parent
 DONNEES = RACINE / "data" / "raw"
