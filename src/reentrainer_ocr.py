@@ -36,6 +36,7 @@ from read_documents import CLASSES, RACINE, charger_corpus  # noqa: E402
 
 SEED = 42
 SEUIL = 0.70
+VERSION_OCR = "x2"    # à changer si lire_image() change : force à relire les images
 CACHE_OCR = RACINE / "data" / "ocr_cache.json"
 CHEMIN_V2 = RACINE / "models" / "modele_v2_ocr.joblib"
 CHEMIN_SAUVEGARDE_V1 = RACINE / "models" / "baseline_v1_sauvegarde.joblib"
@@ -48,6 +49,7 @@ _cache = json.loads(CACHE_OCR.read_text(encoding="utf-8")) if CACHE_OCR.exists()
 
 
 def ocr_avec_cache(cle, fabrique_image):
+    cle = f"{VERSION_OCR}/{cle}"
     if cle not in _cache:
         tmp = RACINE / "data" / "_tmp_ocr.png"
         try:
@@ -127,8 +129,8 @@ def afficher(titre, avant, apres):
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--dossier-externe", default=str(RACINE / "data" / "external" / "rvl_invoice"))
-    p.add_argument("--par-classe", type=int, default=40, help="faux scans d'entraînement par classe")
-    p.add_argument("--test-par-classe", type=int, default=15, help="faux scans de test par classe")
+    p.add_argument("--par-classe", type=int, default=70, help="faux scans d'entraînement par classe")
+    p.add_argument("--test-par-classe", type=int, default=45, help="faux scans de test par classe")
     p.add_argument("--adopter", action="store_true")
     a = p.parse_args()
 
@@ -157,7 +159,7 @@ def main():
     # 3. Faux scans (lus par OCR) : une partie du TRAIN pour apprendre, une partie du TEST pour vérifier
     def faux_scans(liste_chemins, liste_etiq, par_classe, nom):
         rng = random.Random(SEED)
-        sortie_t, sortie_e = [], []
+        sortie_t, sortie_e, illisibles = [], [], 0
         for classe in CLASSES:
             cands = [c for c, e in zip(liste_chemins, liste_etiq) if e == classe]
             for c in rng.sample(cands, min(par_classe, len(cands))):
@@ -166,7 +168,10 @@ def main():
                 if len(texte) >= MIN_CARACTERES:
                     sortie_t.append(texte)
                     sortie_e.append(classe)
+                else:
+                    illisibles += 1
         sauver_cache()
+        print(f"  {len(sortie_t)} faux scans lus, {illisibles} illisibles exclus.")
         return sortie_t, sortie_e
 
     print("Fabrication et lecture OCR des faux scans d'entraînement...")

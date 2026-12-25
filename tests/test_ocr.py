@@ -55,3 +55,15 @@ def test_ocr_lit_un_faux_scan(facture_pdf, tmp_path):
     image = tmp_path / "scan.png"
     pdf_vers_faux_scan(facture_pdf, 7).save(image)
     assert "facture" in lire_image(image).lower()
+
+
+@pytest.mark.parametrize("cote, attendu", [(1000, 2000), (2000, 2000)])
+def test_seules_les_petites_images_sont_agrandies(monkeypatch, tmp_path, cote, attendu):
+    import pytesseract
+    from PIL import Image
+    tailles = []
+    monkeypatch.setattr(pytesseract, "get_languages", lambda config="": ["eng"])
+    monkeypatch.setattr(pytesseract, "image_to_string", lambda image, lang: tailles.append(image.size) or "ok")
+    Image.new("RGB", (cote, cote), "white").save(tmp_path / "image.png")
+    lire_image(tmp_path / "image.png")
+    assert tailles == [(attendu, attendu)]
