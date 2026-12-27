@@ -3,3 +3,10 @@ __pycache__/
 *.pyc
 .env
 data/external/
+
+data/raw/
+*.pdf
+.pytest_cache/
+.github/modernize/
+kaggle.json
+data/ocr_cache.json

@@ -9,3 +9,4 @@ pillow>=10
 pytesseract>=0.3.10
 datasets>=3
 pytest>=8
+pypdfium2>=4

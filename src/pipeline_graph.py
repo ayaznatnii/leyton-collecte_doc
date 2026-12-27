@@ -42,6 +42,7 @@ logging.getLogger("pypdf").setLevel(logging.ERROR)  # coupe les avertissements s
 
 CHEMIN_MODELE = RACINE / "models" / "baseline_tfidf_logreg.joblib"
 SEUIL_CONFIANCE = 0.70      # en dessous : revue humaine
+COTE_MIN_OCR = 1600         # image plus petite (en pixels) : agrandie 2 fois avant l'OCR
 MIN_CARACTERES = 30         # en dessous : document considéré comme vide ou illisible
 TOLERANCE_MONTANT = 0.02    # écart accepté dans les contrôles de totaux (arrondis)
 EXTENSIONS_IMAGE = {".png", ".jpg", ".jpeg", ".tif", ".tiff", ".bmp"}
@@ -79,7 +80,11 @@ def lire_image(chemin):
         pytesseract.pytesseract.tesseract_cmd = os.environ["TESSERACT_CMD"]
     disponibles = set(pytesseract.get_languages(config=""))
     langues = "+".join(l for l in ("fra", "eng") if l in disponibles) or "eng"
-    texte = pytesseract.image_to_string(Image.open(chemin), lang=langues)
+    with Image.open(chemin) as fichier:
+        image = fichier.convert("L")                # niveaux de gris
+    if max(image.size) < COTE_MIN_OCR:              # petits caractères : Tesseract lit mieux en grand
+        image = image.resize((image.width * 2, image.height * 2), Image.LANCZOS)
+    texte = pytesseract.image_to_string(image, lang=langues)
     return " ".join(texte.split())[:MAX_CARACTERES]
 
 
