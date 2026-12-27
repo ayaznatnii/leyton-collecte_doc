@@ -8,11 +8,11 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
 from evaluer_externes import couper_externes, resumer  # noqa: E402
-from pipeline_graph import lire_image  # noqa: E402
+from pipeline_graph import TESSERACT_WINDOWS, lire_image  # noqa: E402
 from reentrainer_ocr import pdf_vers_faux_scan  # noqa: E402
 
 besoin_tesseract = pytest.mark.skipif(
-    not (shutil.which("tesseract") or Path(os.environ.get("TESSERACT_CMD", "absent")).exists()),
+    not (shutil.which("tesseract") or TESSERACT_WINDOWS.exists() or Path(os.environ.get("TESSERACT_CMD", "absent")).exists()),
     reason="Tesseract n'est pas installé (ou TESSERACT_CMD n'est pas défini)")
 
 

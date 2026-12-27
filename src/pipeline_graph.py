@@ -26,6 +26,7 @@ import logging
 import operator
 import os
 import re
+import shutil
 import sys
 import uuid
 from pathlib import Path
@@ -46,6 +47,7 @@ SEUIL_CONFIANCE = 0.70      # en dessous : revue humaine
 COTE_MIN_OCR = 1600         # image plus petite (en pixels) : agrandie 2 fois avant l'OCR
 MIN_CARACTERES = 30         # en dessous : document considéré comme vide ou illisible
 TOLERANCE_MONTANT = 0.02    # écart accepté dans les contrôles de totaux (arrondis)
+TESSERACT_WINDOWS = Path(r"C:\Program Files\Tesseract-OCR\tesseract.exe")   # emplacement habituel
 EXTENSIONS_IMAGE = {".png", ".jpg", ".jpeg", ".tif", ".tiff", ".bmp"}
 
 
@@ -79,6 +81,8 @@ def lire_image(chemin):
 
     if os.environ.get("TESSERACT_CMD"):
         pytesseract.pytesseract.tesseract_cmd = os.environ["TESSERACT_CMD"]
+    elif not shutil.which("tesseract") and TESSERACT_WINDOWS.exists():
+        pytesseract.pytesseract.tesseract_cmd = str(TESSERACT_WINDOWS)
     disponibles = set(pytesseract.get_languages(config=""))
     langues = "+".join(l for l in ("fra", "eng") if l in disponibles) or "eng"
     with Image.open(chemin) as fichier:
@@ -162,6 +166,15 @@ def extraire_contrat(texte):
 EXTRACTEURS = {"facture": extraire_facture, "fiche_de_paie": extraire_fiche_paie,
                "compte_rendu_rd": extraire_compte_rendu, "contrat": extraire_contrat}
 
+
+def extraire_champs(type_, texte):
+    """Renvoie (champs du type demandé, noms des champs seulement devinés)."""
+    extracteur = EXTRACTEURS.get(type_)
+    champs = extracteur(texte) if extracteur else {}
+    a_verifier = champs.pop("a_verifier", [])       # valeurs devinées : un humain doit les confirmer
+    return champs, a_verifier
+
+
 # Champs obligatoires par type : s'il en manque un, le document part en revue humaine
 OBLIGATOIRES = {"facture": ["date", "total_ttc"], "fiche_de_paie": ["periode", "net"],
                 "compte_rendu_rd": ["projet"], "contrat": []}
@@ -236,9 +249,7 @@ def noeud_classer(etat: Etat):
 
 
 def noeud_extraire(etat: Etat):
-    extracteur = EXTRACTEURS.get(etat["type_predit"])
-    champs = extracteur(etat["texte"]) if extracteur else {}
-    a_verifier = champs.pop("a_verifier", [])       # valeurs devinées : un humain doit les confirmer
+    champs, a_verifier = extraire_champs(etat["type_predit"], etat["texte"])
     trouves = sum(v is not None for v in champs.values())
     anomalies = ["champs_a_verifier : " + ", ".join(a_verifier)] if a_verifier else []
     return {"champs": champs, "anomalies": anomalies, "journal": [f"extraire : {trouves}/{len(champs)} champs trouvés"]}
@@ -287,11 +298,15 @@ def noeud_revue_humaine(etat: Etat):
         "types_possibles": CLASSES,
     })
     decision = reponse.get("decision")
+    champs = reponse.get("champs")                  # champs relus par l'humain (facultatif)
     if decision == "corriger" and reponse.get("type") in CLASSES:
-        return {"decision_humaine": reponse, "type_final": reponse["type"],
+        if champs is None:                          # le type change : on cherche les champs du bon type
+            champs, _ = extraire_champs(reponse["type"], etat["texte"])
+        return {"decision_humaine": reponse, "type_final": reponse["type"], "champs": champs,
                 "journal": [f"revue_humaine : type corrigé en {reponse['type']}"]}
     if decision == "accepter":
         return {"decision_humaine": reponse, "type_final": etat["type_predit"],
+                "champs": etat.get("champs", {}) if champs is None else champs,
                 "journal": ["revue_humaine : proposition de l'IA acceptée"]}
     return {"decision_humaine": reponse, "type_final": "rejete",
             "journal": [f"revue_humaine : document rejeté ({reponse})"]}
@@ -333,15 +348,17 @@ def construire_graphe():
     return g.compile(checkpointer=MemorySaver())
 
 
-def traiter(chemin, decider: Optional[Callable[[dict], dict]] = None, seuil=SEUIL_CONFIANCE, graphe=None):
+def traiter(chemin, decider: Optional[Callable[[dict], dict]] = None, seuil=SEUIL_CONFIANCE, graphe=None,
+            identifiant=None):
     """Traite un document de bout en bout et renvoie l'état final.
 
     decider : fonction appelée quand le graphe attend un humain. Elle reçoit les
     informations du document et renvoie par exemple {"decision": "accepter"}.
     Sans decider, le document reste en attente de revue (statut 'en_attente_revue').
+    Pour répondre plus tard, garder le graphe et l'identifiant, puis appeler reprendre().
     """
     graphe = graphe or construire_graphe()
-    config = {"configurable": {"thread_id": str(uuid.uuid4())}}
+    config = {"configurable": {"thread_id": identifiant or str(uuid.uuid4())}}
     resultat = graphe.invoke({"chemin": str(chemin), "seuil": seuil, "anomalies": [], "journal": []}, config)
     while "__interrupt__" in resultat:
         demande = resultat["__interrupt__"][0].value
@@ -350,6 +367,14 @@ def traiter(chemin, decider: Optional[Callable[[dict], dict]] = None, seuil=SEUI
             return {**etat, "statut": "en_attente_revue", "demande_revue": demande}
         resultat = graphe.invoke(Command(resume=decider(demande)), config)
     return resultat
+
+
+def reprendre(graphe, identifiant, reponse):
+    """Donne la décision humaine d'un document en attente et renvoie l'état final."""
+    config = {"configurable": {"thread_id": identifiant}}
+    if not graphe.get_state(config).next:
+        raise ValueError("Ce document n'attend pas de décision.")
+    return graphe.invoke(Command(resume=reponse), config)
 
 
 # ----------------------------------------------------------------------

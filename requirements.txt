@@ -10,3 +10,4 @@ pytesseract>=0.3.10
 datasets>=3
 pytest>=8
 pypdfium2>=4
+streamlit>=1.50

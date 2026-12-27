@@ -1,0 +1,7 @@
+[server]
+address = "localhost"        # l'application n'est visible que sur cet ordinateur
+maxUploadSize = 20           # en Mo
+showEmailPrompt = false
+
+[browser]
+gatherUsageStats = false
