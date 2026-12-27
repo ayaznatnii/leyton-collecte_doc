@@ -1,101 +1,101 @@
-fichier,type_predit,confiance,statut,champs_trouves,anomalies
-invoice_ext_0002.png,facture,0.624,en_attente_revue,0,"champs_manquants : date, total_ttc"
-invoice_ext_0005.png,facture,0.756,en_attente_revue,0,"champs_manquants : date, total_ttc"
-invoice_ext_0006.png,facture,0.538,en_attente_revue,0,"champs_manquants : date, total_ttc"
-invoice_ext_0009.png,facture,0.619,en_attente_revue,0,"champs_manquants : date, total_ttc"
-invoice_ext_0011.png,facture,0.649,en_attente_revue,0,"champs_manquants : date, total_ttc"
-invoice_ext_0012.png,facture,0.471,en_attente_revue,0,"champs_manquants : date, total_ttc"
-invoice_ext_0015.png,contrat,0.588,en_attente_revue,0,
-invoice_ext_0016.png,facture,0.872,en_attente_revue,0,"champs_manquants : date, total_ttc"
-invoice_ext_0018.png,facture,0.552,en_attente_revue,0,"champs_manquants : date, total_ttc"
-invoice_ext_0019.png,facture,0.741,en_attente_revue,0,"champs_manquants : date, total_ttc"
-invoice_ext_0022.png,facture,0.591,en_attente_revue,0,"champs_manquants : date, total_ttc"
-invoice_ext_0024.png,facture,0.604,en_attente_revue,0,"champs_manquants : date, total_ttc"
-invoice_ext_0026.png,facture,0.643,en_attente_revue,0,"champs_manquants : date, total_ttc"
-invoice_ext_0027.png,facture,0.485,en_attente_revue,0,"champs_manquants : date, total_ttc"
-invoice_ext_0029.png,facture,0.676,en_attente_revue,0,"champs_manquants : date, total_ttc"
-invoice_ext_0030.png,facture,0.582,en_attente_revue,0,"champs_manquants : date, total_ttc"
-invoice_ext_0031.png,contrat,0.457,en_attente_revue,0,
-invoice_ext_0033.png,facture,0.428,en_attente_revue,0,"champs_manquants : date, total_ttc"
-invoice_ext_0035.png,facture,0.49,en_attente_revue,0,"champs_manquants : date, total_ttc"
-invoice_ext_0036.png,facture,0.47,en_attente_revue,0,"champs_manquants : date, total_ttc"
-invoice_ext_0038.png,facture,0.473,en_attente_revue,0,"champs_manquants : date, total_ttc"
-invoice_ext_0041.png,facture,0.451,en_attente_revue,0,"champs_manquants : date, total_ttc"
-invoice_ext_0042.png,facture,0.525,en_attente_revue,0,"champs_manquants : date, total_ttc"
-invoice_ext_0045.png,inconnu,0.0,en_attente_revue,0,document_vide_ou_illisible
-invoice_ext_0046.png,facture,0.623,en_attente_revue,0,"champs_manquants : date, total_ttc"
-invoice_ext_0051.png,facture,0.839,en_attente_revue,0,"champs_manquants : date, total_ttc"
-invoice_ext_0055.png,facture,0.59,en_attente_revue,0,"champs_manquants : date, total_ttc"
-invoice_ext_0056.png,facture,0.702,en_attente_revue,0,"champs_manquants : date, total_ttc"
-invoice_ext_0060.png,facture,0.735,en_attente_revue,0,"champs_manquants : date, total_ttc"
-invoice_ext_0061.png,contrat,0.481,en_attente_revue,0,
-invoice_ext_0065.png,facture,0.646,en_attente_revue,0,"champs_manquants : date, total_ttc"
-invoice_ext_0066.png,facture,0.623,en_attente_revue,0,"champs_manquants : date, total_ttc"
-invoice_ext_0067.png,facture,0.45,en_attente_revue,0,"champs_manquants : date, total_ttc"
-invoice_ext_0068.png,facture,0.62,en_attente_revue,0,"champs_manquants : date, total_ttc"
-invoice_ext_0069.png,facture,0.573,en_attente_revue,0,"champs_manquants : date, total_ttc"
-invoice_ext_0073.png,facture,0.379,en_attente_revue,0,"champs_manquants : date, total_ttc"
-invoice_ext_0075.png,facture,0.569,en_attente_revue,0,"champs_manquants : date, total_ttc"
-invoice_ext_0076.png,facture,0.57,en_attente_revue,0,"champs_manquants : date, total_ttc"
-invoice_ext_0077.png,facture,0.621,en_attente_revue,0,"champs_manquants : date, total_ttc"
-invoice_ext_0078.png,facture,0.638,en_attente_revue,0,"champs_manquants : date, total_ttc"
-invoice_ext_0079.png,facture,0.828,en_attente_revue,0,"champs_manquants : date, total_ttc"
-invoice_ext_0082.png,facture,0.691,en_attente_revue,0,"champs_manquants : date, total_ttc"
-invoice_ext_0084.png,facture,0.782,en_attente_revue,0,"champs_manquants : date, total_ttc"
-invoice_ext_0085.png,facture,0.726,en_attente_revue,0,"champs_manquants : date, total_ttc"
-invoice_ext_0086.png,facture,0.524,en_attente_revue,0,"champs_manquants : date, total_ttc"
-invoice_ext_0090.png,facture,0.613,en_attente_revue,0,"champs_manquants : date, total_ttc"
-invoice_ext_0093.png,facture,0.844,en_attente_revue,0,"champs_manquants : date, total_ttc"
-invoice_ext_0095.png,facture,0.595,en_attente_revue,0,"champs_manquants : date, total_ttc"
-invoice_ext_0096.png,facture,0.768,en_attente_revue,0,"champs_manquants : date, total_ttc"
-invoice_ext_0097.png,facture,0.429,en_attente_revue,0,"champs_manquants : date, total_ttc"
-invoice_ext_0098.png,facture,0.602,en_attente_revue,0,"champs_manquants : date, total_ttc"
-invoice_ext_0100.png,facture,0.841,en_attente_revue,0,"champs_manquants : date, total_ttc"
-invoice_ext_0101.png,facture,0.724,en_attente_revue,0,"champs_manquants : date, total_ttc"
-invoice_ext_0104.png,facture,0.836,en_attente_revue,0,"champs_manquants : date, total_ttc"
-invoice_ext_0111.png,facture,0.7,en_attente_revue,0,"champs_manquants : date, total_ttc"
-invoice_ext_0113.png,facture,0.669,en_attente_revue,0,"champs_manquants : date, total_ttc"
-invoice_ext_0114.png,facture,0.783,en_attente_revue,0,"champs_manquants : date, total_ttc"
-invoice_ext_0115.png,facture,0.457,en_attente_revue,0,"champs_manquants : date, total_ttc"
-invoice_ext_0117.png,facture,0.662,en_attente_revue,0,"champs_manquants : date, total_ttc"
-invoice_ext_0118.png,facture,0.658,en_attente_revue,0,"champs_manquants : date, total_ttc"
-invoice_ext_0119.png,facture,0.572,en_attente_revue,0,"champs_manquants : date, total_ttc"
-invoice_ext_0120.png,facture,0.576,en_attente_revue,0,"champs_manquants : date, total_ttc"
-invoice_ext_0122.png,facture,0.516,en_attente_revue,0,"champs_manquants : date, total_ttc"
-invoice_ext_0124.png,facture,0.518,en_attente_revue,0,"champs_manquants : date, total_ttc"
-invoice_ext_0125.png,facture,0.659,en_attente_revue,0,"champs_manquants : date, total_ttc"
-invoice_ext_0126.png,facture,0.72,en_attente_revue,0,"champs_manquants : date, total_ttc"
-invoice_ext_0127.png,facture,0.709,en_attente_revue,0,"champs_manquants : date, total_ttc"
-invoice_ext_0128.png,facture,0.727,en_attente_revue,0,"champs_manquants : date, total_ttc"
-invoice_ext_0132.png,facture,0.512,en_attente_revue,0,"champs_manquants : date, total_ttc"
-invoice_ext_0135.png,contrat,0.463,en_attente_revue,0,
-invoice_ext_0136.png,facture,0.412,en_attente_revue,0,"champs_manquants : date, total_ttc"
-invoice_ext_0137.png,facture,0.826,en_attente_revue,1,champs_manquants : total_ttc
-invoice_ext_0139.png,facture,0.691,en_attente_revue,0,"champs_manquants : date, total_ttc"
-invoice_ext_0140.png,facture,0.837,en_attente_revue,0,"champs_manquants : date, total_ttc"
-invoice_ext_0141.png,facture,0.811,en_attente_revue,0,"champs_manquants : date, total_ttc"
-invoice_ext_0143.png,facture,0.748,en_attente_revue,0,"champs_manquants : date, total_ttc"
-invoice_ext_0148.png,facture,0.796,en_attente_revue,0,"champs_manquants : date, total_ttc"
-invoice_ext_0150.png,facture,0.837,en_attente_revue,1,champs_manquants : total_ttc
-invoice_ext_0152.png,facture,0.45,en_attente_revue,0,"champs_manquants : date, total_ttc"
-invoice_ext_0158.png,facture,0.7,en_attente_revue,0,"champs_manquants : date, total_ttc"
-invoice_ext_0159.png,facture,0.762,en_attente_revue,0,"champs_manquants : date, total_ttc"
-invoice_ext_0161.png,contrat,0.684,en_attente_revue,0,
-invoice_ext_0162.png,facture,0.542,en_attente_revue,0,"champs_manquants : date, total_ttc"
-invoice_ext_0164.png,facture,0.569,en_attente_revue,0,"champs_manquants : date, total_ttc"
-invoice_ext_0165.png,facture,0.655,en_attente_revue,0,"champs_manquants : date, total_ttc"
-invoice_ext_0169.png,facture,0.449,en_attente_revue,1,champs_manquants : total_ttc
-invoice_ext_0170.png,facture,0.896,en_attente_revue,0,"champs_manquants : date, total_ttc"
-invoice_ext_0172.png,facture,0.602,en_attente_revue,0,"champs_manquants : date, total_ttc"
-invoice_ext_0173.png,facture,0.627,en_attente_revue,0,"champs_manquants : date, total_ttc"
-invoice_ext_0174.png,facture,0.55,en_attente_revue,0,"champs_manquants : date, total_ttc"
-invoice_ext_0177.png,facture,0.493,en_attente_revue,0,"champs_manquants : date, total_ttc"
-invoice_ext_0182.png,facture,0.57,en_attente_revue,0,"champs_manquants : date, total_ttc"
-invoice_ext_0186.png,facture,0.651,en_attente_revue,0,"champs_manquants : date, total_ttc"
-invoice_ext_0187.png,facture,0.857,en_attente_revue,0,"champs_manquants : date, total_ttc"
-invoice_ext_0189.png,facture,0.552,en_attente_revue,0,"champs_manquants : date, total_ttc"
-invoice_ext_0190.png,contrat,0.494,en_attente_revue,0,
-invoice_ext_0191.png,facture,0.368,en_attente_revue,0,"champs_manquants : date, total_ttc"
-invoice_ext_0194.png,facture,0.738,en_attente_revue,0,"champs_manquants : date, total_ttc"
-invoice_ext_0195.png,facture,0.536,en_attente_revue,0,"champs_manquants : date, total_ttc"
-invoice_ext_0197.png,inconnu,0.0,en_attente_revue,0,document_vide_ou_illisible
+fichier,type_predit,confiance,statut,champs_trouves,date,total_ttc,anomalies
+invoice_ext_0002.png,facture,0.624,en_attente_revue,0,,,"champs_manquants : date, total_ttc"
+invoice_ext_0005.png,facture,0.756,en_attente_revue,0,,,"champs_manquants : date, total_ttc"
+invoice_ext_0006.png,facture,0.538,en_attente_revue,3,"October 22, 2001",49710.15,"champs_a_verifier : date, total_ttc"
+invoice_ext_0009.png,facture,0.619,en_attente_revue,2,10/26/94,250.0,"champs_a_verifier : date, total_ttc"
+invoice_ext_0011.png,facture,0.649,en_attente_revue,1,01/10/96,,champs_manquants : total_ttc
+invoice_ext_0012.png,facture,0.471,en_attente_revue,0,,,"champs_manquants : date, total_ttc"
+invoice_ext_0015.png,contrat,0.588,en_attente_revue,0,,,
+invoice_ext_0016.png,facture,0.872,en_attente_revue,2,,2968.72,champs_manquants : date
+invoice_ext_0018.png,facture,0.552,en_attente_revue,1,"February 29, 1980",,champs_manquants : total_ttc
+invoice_ext_0019.png,facture,0.741,en_attente_revue,1,"December 30, 1983",,champs_a_verifier : date; champs_manquants : total_ttc
+invoice_ext_0022.png,facture,0.591,en_attente_revue,0,,,"champs_manquants : date, total_ttc"
+invoice_ext_0024.png,facture,0.604,en_attente_revue,1,"April 22, 1971",,champs_manquants : total_ttc
+invoice_ext_0026.png,facture,0.643,en_attente_revue,1,"AUGUST 9, 1982",,champs_manquants : total_ttc
+invoice_ext_0027.png,facture,0.485,en_attente_revue,1,24/09/90,,champs_a_verifier : date; champs_manquants : total_ttc
+invoice_ext_0029.png,facture,0.676,en_attente_revue,0,,,"champs_manquants : date, total_ttc"
+invoice_ext_0030.png,facture,0.582,en_attente_revue,1,,5170.66,champs_a_verifier : total_ttc; champs_manquants : date
+invoice_ext_0031.png,contrat,0.457,en_attente_revue,0,,,
+invoice_ext_0033.png,facture,0.428,en_attente_revue,0,,,"champs_manquants : date, total_ttc"
+invoice_ext_0035.png,facture,0.49,en_attente_revue,0,,,"champs_manquants : date, total_ttc"
+invoice_ext_0036.png,facture,0.47,en_attente_revue,0,,,"champs_manquants : date, total_ttc"
+invoice_ext_0038.png,facture,0.473,en_attente_revue,0,,,"champs_manquants : date, total_ttc"
+invoice_ext_0041.png,facture,0.451,en_attente_revue,0,,,"champs_manquants : date, total_ttc"
+invoice_ext_0042.png,facture,0.525,en_attente_revue,1,"December 22, 1997",,champs_manquants : total_ttc
+invoice_ext_0045.png,inconnu,0.0,en_attente_revue,0,,,document_vide_ou_illisible
+invoice_ext_0046.png,facture,0.623,en_attente_revue,0,,,"champs_manquants : date, total_ttc"
+invoice_ext_0051.png,facture,0.839,en_attente_revue,0,,,"champs_manquants : date, total_ttc"
+invoice_ext_0055.png,facture,0.59,en_attente_revue,0,,,"champs_manquants : date, total_ttc"
+invoice_ext_0056.png,facture,0.702,en_attente_revue,0,,,"champs_manquants : date, total_ttc"
+invoice_ext_0060.png,facture,0.735,en_attente_revue,0,,,"champs_manquants : date, total_ttc"
+invoice_ext_0061.png,contrat,0.481,en_attente_revue,0,,,
+invoice_ext_0065.png,facture,0.646,en_attente_revue,3,"March 20, 1997",300.0,champs_a_verifier : date
+invoice_ext_0066.png,facture,0.623,en_attente_revue,0,,,"champs_manquants : date, total_ttc"
+invoice_ext_0067.png,facture,0.45,en_attente_revue,1,11/05/86,,champs_a_verifier : date; champs_manquants : total_ttc
+invoice_ext_0068.png,facture,0.62,en_attente_revue,2,,14438.77,champs_manquants : date
+invoice_ext_0069.png,facture,0.573,en_attente_revue,1,"Aug.2,1985",,champs_manquants : total_ttc
+invoice_ext_0073.png,facture,0.379,en_attente_revue,2,,294.0,champs_a_verifier : total_ttc; champs_manquants : date
+invoice_ext_0075.png,facture,0.569,en_attente_revue,1,JUN 4 1991,,champs_a_verifier : date; champs_manquants : total_ttc
+invoice_ext_0076.png,facture,0.57,en_attente_revue,0,,,"champs_manquants : date, total_ttc"
+invoice_ext_0077.png,facture,0.621,en_attente_revue,3,"April 3, 1995",4438.0,"champs_a_verifier : date, total_ttc"
+invoice_ext_0078.png,facture,0.638,en_attente_revue,0,,,"champs_manquants : date, total_ttc"
+invoice_ext_0079.png,facture,0.828,en_attente_revue,1,,39134.1,champs_manquants : date
+invoice_ext_0082.png,facture,0.691,en_attente_revue,0,,,"champs_manquants : date, total_ttc"
+invoice_ext_0084.png,facture,0.782,en_attente_revue,1,04-14-03,,champs_a_verifier : date; champs_manquants : total_ttc
+invoice_ext_0085.png,facture,0.726,en_attente_revue,1,4/30/87,,champs_manquants : total_ttc
+invoice_ext_0086.png,facture,0.524,en_attente_revue,0,,,"champs_manquants : date, total_ttc"
+invoice_ext_0090.png,facture,0.613,en_attente_revue,1,07/27/88,,champs_a_verifier : date; champs_manquants : total_ttc
+invoice_ext_0093.png,facture,0.844,en_attente_revue,1,01/22/90,,champs_a_verifier : date; champs_manquants : total_ttc
+invoice_ext_0095.png,facture,0.595,en_attente_revue,1,04-14-83,,champs_a_verifier : date; champs_manquants : total_ttc
+invoice_ext_0096.png,facture,0.768,en_attente_revue,0,,,"champs_manquants : date, total_ttc"
+invoice_ext_0097.png,facture,0.429,en_attente_revue,0,,,"champs_manquants : date, total_ttc"
+invoice_ext_0098.png,facture,0.602,en_attente_revue,2,,1172740.8,champs_manquants : date
+invoice_ext_0100.png,facture,0.841,en_attente_revue,3,"MARCH 1, 1997",185700.0,"champs_a_verifier : date, total_ttc"
+invoice_ext_0101.png,facture,0.724,en_attente_revue,1,13/8/91,,champs_a_verifier : date; champs_manquants : total_ttc
+invoice_ext_0104.png,facture,0.836,en_attente_revue,1,,89.94,champs_a_verifier : total_ttc; champs_manquants : date
+invoice_ext_0111.png,facture,0.7,en_attente_revue,1,"August 27, 1985",,champs_a_verifier : date; champs_manquants : total_ttc
+invoice_ext_0113.png,facture,0.669,en_attente_revue,0,,,"champs_manquants : date, total_ttc"
+invoice_ext_0114.png,facture,0.783,en_attente_revue,0,,,"champs_manquants : date, total_ttc"
+invoice_ext_0115.png,facture,0.457,en_attente_revue,2,,126.0,champs_a_verifier : total_ttc; champs_manquants : date
+invoice_ext_0117.png,facture,0.662,en_attente_revue,2,09/20/91,2000.0,"champs_a_verifier : date, total_ttc"
+invoice_ext_0118.png,facture,0.658,en_attente_revue,0,,,"champs_manquants : date, total_ttc"
+invoice_ext_0119.png,facture,0.572,en_attente_revue,0,,,"champs_manquants : date, total_ttc"
+invoice_ext_0120.png,facture,0.576,en_attente_revue,0,,,"champs_manquants : date, total_ttc"
+invoice_ext_0122.png,facture,0.516,en_attente_revue,3,"March 22, 1999",1000.0,champs_a_verifier : total_ttc
+invoice_ext_0124.png,facture,0.518,en_attente_revue,0,,,"champs_manquants : date, total_ttc"
+invoice_ext_0125.png,facture,0.659,en_attente_revue,3,12/02/94,250.0,"champs_a_verifier : date, total_ttc"
+invoice_ext_0126.png,facture,0.72,en_attente_revue,2,04-22-94,2000.0,champs_a_verifier : total_ttc
+invoice_ext_0127.png,facture,0.709,en_attente_revue,2,02/23/85,53988.0,champs_a_verifier : total_ttc
+invoice_ext_0128.png,facture,0.727,en_attente_revue,1,"14 November, 1984",,champs_manquants : total_ttc
+invoice_ext_0132.png,facture,0.512,en_attente_revue,1,26 december 1991,,champs_a_verifier : date; champs_manquants : total_ttc
+invoice_ext_0135.png,contrat,0.463,en_attente_revue,0,,,
+invoice_ext_0136.png,facture,0.412,en_attente_revue,0,,,"champs_manquants : date, total_ttc"
+invoice_ext_0137.png,facture,0.826,en_attente_revue,2,"February 19, 1991",14500.0,champs_a_verifier : total_ttc
+invoice_ext_0139.png,facture,0.691,en_attente_revue,2,01/31/89,21504.7,"champs_a_verifier : date, total_ttc"
+invoice_ext_0140.png,facture,0.837,en_attente_revue,1,1/2/86,,champs_a_verifier : date; champs_manquants : total_ttc
+invoice_ext_0141.png,facture,0.811,en_attente_revue,1,,1286.65,champs_a_verifier : total_ttc; champs_manquants : date
+invoice_ext_0143.png,facture,0.748,en_attente_revue,1,06/30/51,,champs_manquants : total_ttc
+invoice_ext_0148.png,facture,0.796,en_attente_revue,0,,,"champs_manquants : date, total_ttc"
+invoice_ext_0150.png,facture,0.837,en_attente_revue,1,10/1/91,,champs_a_verifier : date; champs_manquants : total_ttc
+invoice_ext_0152.png,facture,0.45,en_attente_revue,1,01/20/98,,champs_manquants : total_ttc
+invoice_ext_0158.png,facture,0.7,en_attente_revue,0,,,"champs_manquants : date, total_ttc"
+invoice_ext_0159.png,facture,0.762,en_attente_revue,2,,100.0,champs_a_verifier : total_ttc; champs_manquants : date
+invoice_ext_0161.png,contrat,0.684,en_attente_revue,0,,,
+invoice_ext_0162.png,facture,0.542,en_attente_revue,1,"June 1, 1971",,champs_manquants : total_ttc
+invoice_ext_0164.png,facture,0.569,en_attente_revue,3,"September 1, 1989",19125.0,champs_a_verifier : total_ttc
+invoice_ext_0165.png,facture,0.655,en_attente_revue,1,02/19/88,,champs_a_verifier : date; champs_manquants : total_ttc
+invoice_ext_0169.png,facture,0.449,en_attente_revue,0,,,"champs_manquants : date, total_ttc"
+invoice_ext_0170.png,facture,0.896,en_attente_revue,1,2/3/79,,champs_a_verifier : date; champs_manquants : total_ttc
+invoice_ext_0172.png,facture,0.602,en_attente_revue,0,,,"champs_manquants : date, total_ttc"
+invoice_ext_0173.png,facture,0.627,en_attente_revue,3,"June 13, 1990",350.0,"champs_a_verifier : date, total_ttc"
+invoice_ext_0174.png,facture,0.55,en_attente_revue,0,,,"champs_manquants : date, total_ttc"
+invoice_ext_0177.png,facture,0.493,en_attente_revue,0,,,"champs_manquants : date, total_ttc"
+invoice_ext_0182.png,facture,0.57,en_attente_revue,3,"Jan. 16, 1991",2502.31,champs_a_verifier : total_ttc
+invoice_ext_0186.png,facture,0.651,en_attente_revue,0,,,"champs_manquants : date, total_ttc"
+invoice_ext_0187.png,facture,0.857,en_attente_revue,1,4/28/86,,champs_manquants : total_ttc
+invoice_ext_0189.png,facture,0.552,en_attente_revue,0,,,"champs_manquants : date, total_ttc"
+invoice_ext_0190.png,contrat,0.494,en_attente_revue,0,,,
+invoice_ext_0191.png,facture,0.368,en_attente_revue,0,,,"champs_manquants : date, total_ttc"
+invoice_ext_0194.png,facture,0.738,en_attente_revue,1,6/11/88,,champs_a_verifier : date; champs_manquants : total_ttc
+invoice_ext_0195.png,facture,0.536,en_attente_revue,3,04/04/78,1006.54,"champs_a_verifier : date, total_ttc"
+invoice_ext_0197.png,inconnu,0.0,en_attente_revue,0,,,document_vide_ou_illisible

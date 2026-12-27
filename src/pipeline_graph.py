@@ -36,6 +36,7 @@ from langgraph.checkpoint.memory import MemorySaver
 from langgraph.graph import END, START, StateGraph
 from langgraph.types import Command, interrupt
 
+from extraction_externe import chercher_date, chercher_total
 from read_documents import CLASSES, MAX_CARACTERES, RACINE, lire_pdf
 
 logging.getLogger("pypdf").setLevel(logging.ERROR)  # coupe les avertissements sur les vieux PDF
@@ -129,6 +130,12 @@ def extraire_facture(texte):
     m = re.search(rf"(?:TVA|VAT)\s*([\d.,]+)\s*%\s*{NOMBRE}{DEVISE}", texte)
     champs["tva"] = parse_montant(m.group(2)) if m else None
     champs["devise"] = devise2 or devise
+    if champs["total_ttc"] is None:                 # pas une de nos factures générées
+        champs["date"], date_sure = chercher_date(texte)
+        champs["total_ttc"], devise3, total_sur = chercher_total(texte)
+        champs["devise"] = champs["devise"] or devise3
+        champs["a_verifier"] = [nom for nom, sur in (("date", date_sure), ("total_ttc", total_sur))
+                                if champs[nom] is not None and not sur]
     return champs
 
 
@@ -231,8 +238,10 @@ def noeud_classer(etat: Etat):
 def noeud_extraire(etat: Etat):
     extracteur = EXTRACTEURS.get(etat["type_predit"])
     champs = extracteur(etat["texte"]) if extracteur else {}
+    a_verifier = champs.pop("a_verifier", [])       # valeurs devinées : un humain doit les confirmer
     trouves = sum(v is not None for v in champs.values())
-    return {"champs": champs, "journal": [f"extraire : {trouves}/{len(champs)} champs trouvés"]}
+    anomalies = ["champs_a_verifier : " + ", ".join(a_verifier)] if a_verifier else []
+    return {"champs": champs, "anomalies": anomalies, "journal": [f"extraire : {trouves}/{len(champs)} champs trouvés"]}
 
 
 def noeud_valider(etat: Etat):

@@ -68,11 +68,13 @@ def evaluer(f, seuil):
             "confiance": round(float(etat.get("confiance") or 0), 3),
             "statut": etat.get("statut"),
             "champs_trouves": sum(1 for v in (etat.get("champs") or {}).values() if v is not None),
+            "date": (etat.get("champs") or {}).get("date"),
+            "total_ttc": (etat.get("champs") or {}).get("total_ttc"),
             "anomalies": "; ".join(etat.get("anomalies") or []),
         }
     except Exception as e:  # on continue même si un fichier plante
         return {"fichier": f.name, "type_predit": None, "confiance": 0, "statut": "erreur",
-                "champs_trouves": 0, "anomalies": f"{type(e).__name__}: {e}"}
+                "champs_trouves": 0, "date": None, "total_ttc": None, "anomalies": f"{type(e).__name__}: {e}"}
 
 
 def main():
